@@ -43,4 +43,4 @@ RTM Travel operates on a transparent per-transaction management fee model rather
 - **Spend Ratio:** Business travel typically constitutes 1% to 3% of total revenue for South African companies.
 - **Domestic Flight Return Benchmark (JHB–CPT):** Typical market rate R3,500 – R8,000+; managed TMC corporate rate R2,800 – R5,500.
 - **Domestic Hotel Benchmark (per night):** Typical rate R1,800 – R3,500; managed corporate rate R1,400 – R2,600.
-- **Annual Savings Lever:** Enforcing a 14-day advance booking window and automated policy compliance achieves an average 15% to 20% annual spend reduction without decreasing business travel volume.
+- **Annual Savings Lever:** Enforcing a 14-day advance booking window and automated policy compliance has, in RTM Travel's experience, often saved clients around 15% to 20% of travel spend without decreasing business travel volume (RTM's own observation, not an audited figure).

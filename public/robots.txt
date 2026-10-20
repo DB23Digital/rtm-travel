@@ -22,6 +22,8 @@ User-agent: ChatGPT-User
 User-agent: Perplexity-User
 User-agent: Claude-SearchBot
 User-agent: Claude-User
+User-agent: Googlebot
+User-agent: Applebot
 Allow: /
 
 User-agent: *
