@@ -1,0 +1,51 @@
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://rtmtravel.co.za/sars-online-traveller-declaration-business-travel#article",
+    "headline": "SARS Online Traveller Declaration: What Business Travel Teams Must Do",
+    "description": "SARS online traveller declaration for business: the 24-hour rule, entity details, equipment and cash limits. Get your travel policy compliant.",
+    "inLanguage": "en-ZA",
+    "datePublished": "2026-07-21",
+    "dateModified": "SET-TO-PUBLISH-DATE-YYYY-MM-DD",
+    "author": { "@id": "https://rtmtravel.co.za/#founder" },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://rtmtravel.co.za/#business",
+      "name": "RTM Travel",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://rtmtravel.co.za/assets/Logo.webp"
+      }
+    },
+    "isPartOf": { "@id": "https://rtmtravel.co.za/#website" },
+    "mainEntityOfPage": "https://rtmtravel.co.za/sars-online-traveller-declaration-business-travel",
+    "about": [
+      { "@type": "Thing", "name": "South African Traveller Management System" },
+      { "@type": "Thing", "name": "Customs declaration" },
+      { "@type": "Thing", "name": "Business travel" }
+    ],
+    "mentions": {
+      "@type": "GovernmentOrganization",
+      "name": "South African Revenue Service",
+      "alternateName": "SARS",
+      "url": "https://www.sars.gov.za/"
+    },
+    "citation": {
+      "@type": "WebPage",
+      "name": "Customs Online Traveller Declaration",
+      "url": "https://www.sars.gov.za/travellerdeclaration/"
+    },
+    "image": "https://rtmtravel.co.za/assets/sars-online-declaration-airport.webp"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://rtmtravel.co.za/#founder",
+    "name": "Anthea Ronne",
+    "jobTitle": "CONFIRM-ONE-TITLE",
+    "image": "https://rtmtravel.co.za/assets/anthea-ronne.webp",
+    "worksFor": { "@id": "https://rtmtravel.co.za/#business" },
+    "sameAs": ["https://www.linkedin.com/in/anthea-ronne-37aa1811/"]
+  }
+]
