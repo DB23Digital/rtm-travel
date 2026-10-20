@@ -1,6 +1,25 @@
 # RTM Travel Project Feedback
 
-## Latest Update — 20 July 2026
+## Latest Update — 18 September 2026
+
+Completed comprehensive SEO, AEO (Answer Engine Optimization), and GEO (Generative Engine Optimization) audit and full implementation cycle.
+
+### Implemented changes:
+- **Conversion / SXO:** Implemented lead source attribution. Added hidden `source-page` and `source-cta` fields to `#contact-form` on `index.html`, automated referrer and CTA link capture in `src/main.js`, and updated `public/contact.php` to include page and campaign origin in lead notifications.
+- **On-Page & Keyword Alignment:** Restructured homepage `<h1>` in `index.html` to `"Corporate Travel Management for South African Businesses"` with the narrative hook maintained as an emphatic subhead. Shortened SERP-truncating titles on `/sars-online-traveller-declaration-business-travel` and `/corporate-travel-budget-south-africa`.
+- **AEO (Answer Engine Optimization):** Added structured 120-word Direct-Answer Summary boxes to all 5 core guide pages (`corporate-travel-management`, `duty-of-care-business-travel`, `corporate-travel-policy-template`, `corporate-travel-budget-south-africa`, and `in-house-vs-travel-management-company`).
+- **GEO (Generative Engine Optimization):** Replaced `public/llms.txt` with clean canonical URLs (no `.html` 301 redirects) across all 14 routes. Created `public/llms-full.txt` as a full Markdown knowledge digest for LLM ingestion and agent citation. Expanded `/articles` overview copy.
+- **Schema Cleanup:** Completely removed deprecated `FAQPage` JSON-LD across all 9 pages (per Google's global removal of FAQ rich snippets), while keeping all visible on-page FAQ content and headings intact for search engines. Fixed trailing slash mismatch in `mainEntityOfPage` on the SARS declaration post.
+- **Typo Fix:** Corrected `100%%` double-percent typo in author bio across 6 source files (`business-accommodation`, `conference-event-travel`, `corporate-flight-booking`, `travel-policy-approval-management`, `in-house-vs-travel-management-company`, and `corporate-travel-management-johannesburg`).
+- **Technical & Security Headers:** Updated `public/.htaccess` with unified single-hop canonical HTTPS + non-WWW redirect (eliminating 3-hop redirect chains), added `Content-Security-Policy`, `Cross-Origin-Opener-Policy: same-origin`, and `Cross-Origin-Resource-Policy: same-origin`, and expanded Gzip `DEFLATE` to include SVG, XML, and plain text.
+- **Performance & CWV:** Added `navigator.connection.saveData` and slow 2G connection check in `src/hero-film.js` to guard mobile bandwidth from the 361-frame canvas animation.
+
+### Deployment & Validation:
+- `npm run build` passes cleanly (19 HTML pages rendered, zero errors).
+- All 19 HTML files verified: zero `100%%` typos, zero deprecated `FAQPage` schema blocks.
+- Packaged upload-ready cPanel archive `rtmtravel-cpanel-2026-09-18.zip` (25.2 MB zipped, 827 files, forward-slash paths verified).
+
+## Previous Update — 20 July 2026
 
 Implemented the developer-facing items from `DEV-IMPLEMENTATION-BRIEF.md` (20 July 2026 audit cycle, in `DB23 AI Agency/seo-aeo-geo-skills/clients/rtm-travel/`), which superseded the 7 July `DEV-IMPLEMENTATION-SPEC.md` — most of that earlier spec had already shipped.
 
