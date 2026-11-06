@@ -113,7 +113,7 @@
         "@type": "Person",
         "@id": "https://rtmtravel.co.za/#founder",
         "name": "Anthea Ronne",
-        "jobTitle": "Founder and Managing Director",
+        "jobTitle": "Founder and CEO",
         "image": "https://rtmtravel.co.za/assets/anthea-ronne.webp",
         "sameAs": ["https://www.linkedin.com/in/anthea-ronne-37aa1811/"]
       },
@@ -225,6 +225,8 @@
   ]
 }
     </script>
+    <!-- Cloudflare Turnstile: rendered explicitly by src/main.js -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 
 <body class="bg-rtm-dark text-white font-sans selection:bg-rtm-accent selection:text-rtm-dark">
@@ -490,7 +492,7 @@
                 <div class="glass-card md:col-span-1 md:row-span-1 p-6 flex flex-col justify-center items-center text-center bg-rtm-card hover:bg-white/5 transition-all relative overflow-hidden">
                     <img loading="lazy" width="160" height="160" src="/assets/anthea-ronne.webp" alt="Anthea Ronne, founder of Remmitz Travel Management" class="w-20 h-20 rounded-full object-cover border-2 border-rtm-accent mb-4 shadow-lg">
                     <h3 class="text-lg font-bold text-white mb-2">Anthea Ronne</h3>
-                    <p class="text-sm text-gray-300 mb-1">Owner & CEO</p>
+                    <p class="text-sm text-gray-300 mb-1">Founder and CEO</p>
                     <p class="text-sm text-white mb-4">+27 82 574 6211</p>
                     <a href="https://www.linkedin.com/in/anthea-ronne-37aa1811/" target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center gap-2 rounded-lg border border-[#0A66C2]/40 bg-[#0A66C2]/15 px-4 py-2 text-white hover:bg-[#0A66C2]/25 transition-colors text-sm">
@@ -868,12 +870,17 @@
 
                         <div class="flex items-start mb-6">
                             <div class="flex items-center h-5">
-                                <input id="popia" type="checkbox" value="Agreed"
+                                <input id="popia" name="popia" type="checkbox" value="Agreed"
                                     class="w-4 h-4 border border-gray-600 rounded bg-gray-700 focus:ring-3 focus:ring-blue-300"
                                     required>
                             </div>
                             <label for="popia" class="ms-2 text-xs font-medium text-gray-400">I agree to RTM Travel processing my personal information in accordance with the <a href="privacy-policy" class="underline hover:text-white">Privacy Policy</a>.</label>
                         </div>
+
+                        <!-- Honeypot: real people never fill this in. -->
+                        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+                        <div class="turnstile-slot mb-6" data-action="contact"></div>
 
                         <button type="submit" id="submit-btn" class="w-full btn-primary flex justify-center items-center gap-2">
                             <span>Send Message</span>
@@ -965,6 +972,7 @@
             </div>
             <div class="text-center text-gray-600 text-sm border-t border-white/5 pt-8">
                 &copy; 2026 RTM Travel. All rights reserved.
+                <span class="block mt-2 text-xs">Website by <a href="https://db23.co.za" rel="noopener" class="hover:text-white transition-colors">DB23</a></span>
             </div>
         </div>
     </footer>

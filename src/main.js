@@ -150,6 +150,40 @@ document.addEventListener('DOMContentLoaded', () => {
             layer.style.transform = `${baseTransform} translateY(${scrolled * speed}px)`;
         });
     });
+    // Cloudflare Turnstile: one explicitly rendered widget per form, reset after
+    // every submit attempt because tokens are single-use and these forms post by fetch.
+    // The widget adds a hidden cf-turnstile-response input to its form.
+    const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+    const turnstileWidgets = new Map();
+    const renderTurnstile = () => {
+        document.querySelectorAll('.turnstile-slot').forEach((slot) => {
+            const form = slot.closest('form');
+            if (!form || turnstileWidgets.has(form)) return;
+            turnstileWidgets.set(form, window.turnstile.render(slot, {
+                sitekey: turnstileSiteKey,
+                action: slot.dataset.action,
+                theme: 'dark',
+                size: 'flexible',
+            }));
+        });
+    };
+    const resetTurnstile = (form) => {
+        const id = turnstileWidgets.get(form);
+        if (id !== undefined && window.turnstile) window.turnstile.reset(id);
+    };
+    if (turnstileSiteKey && document.querySelector('.turnstile-slot')) {
+        let tries = 0;
+        const waitForTurnstile = setInterval(() => {
+            if (window.turnstile) {
+                clearInterval(waitForTurnstile);
+                renderTurnstile();
+            } else if (++tries > 100) {
+                clearInterval(waitForTurnstile);
+                console.error('Turnstile script did not load');
+            }
+        }, 100);
+    }
+
     // Handle Contact Form Lead Attribution & Submission
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
@@ -220,6 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 errorState.classList.remove('hidden');
             } finally {
                 // Reset button state
+                resetTurnstile(contactForm);
                 submitBtn.disabled = false;
                 spinner.classList.add('hidden');
                 btnText.textContent = 'Send Message';
@@ -258,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 consent: formData.get('consent') === 'yes',
                 website: formData.get('website') || '',
                 source: gateForm.dataset.source || 'policy-template',
+                'cf-turnstile-response': formData.get('cf-turnstile-response') || '',
             };
 
             if (!data.name || !data.email || !data.company) {
@@ -268,6 +304,12 @@ document.addEventListener('DOMContentLoaded', () => {
             // POPIA: the box starts unticked, so an untouched form must not submit.
             if (!data.consent) {
                 errorState.textContent = 'Please tick the consent box so we may send you the template.';
+                errorState.classList.remove('hidden');
+                return;
+            }
+
+            if (!data['cf-turnstile-response']) {
+                errorState.textContent = 'Please wait for the security check under the form to finish, then try again.';
                 errorState.classList.remove('hidden');
                 return;
             }
@@ -307,6 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 errorState.textContent = error.message || 'Something went wrong. Please try again, or email anthea@rtmtravel.co.za.';
                 errorState.classList.remove('hidden');
             } finally {
+                resetTurnstile(gateForm);
                 submitBtn.disabled = false;
                 btnText.textContent = 'Send me the template';
             }

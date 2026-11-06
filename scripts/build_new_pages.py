@@ -248,7 +248,7 @@ def build_schema(cfg):
                 '@id': SITE + '/#founder',
                 'name': 'Anthea Ronne',
                 'image': SITE + '/assets/anthea-ronne.webp',
-                'jobTitle': 'Owner & CEO',
+                'jobTitle': 'Founder and CEO',
                 'worksFor': {'@id': SITE + '/#business'},
                 'sameAs': ['https://www.linkedin.com/in/anthea-ronne-37aa1811/'],
             },

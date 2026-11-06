@@ -10,7 +10,11 @@
       "Bash(python -c ' *)",
       "Bash(python seo_analyze.py)",
       "Bash(del \"c:\\\\Users\\\\Deon\\\\Documents\\\\DB23 eCommerce\\\\Take it to market\\\\RTM Travel\\\\seo_analyze.py\")",
-      "PowerShell(Remove-Item \"c:\\\\Users\\\\Deon\\\\Documents\\\\DB23 eCommerce\\\\Take it to market\\\\RTM Travel\\\\seo_analyze.py\" -Confirm:$false)"
+      "PowerShell(Remove-Item \"c:\\\\Users\\\\Deon\\\\Documents\\\\DB23 eCommerce\\\\Take it to market\\\\RTM Travel\\\\seo_analyze.py\" -Confirm:$false)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "ClaudeInChromeDomain(maps.google.com)",
+      "ClaudeInChromeDomain(www.google.com)",
+      "ClaudeInChromeDomain(localhost:4173)"
     ]
   }
 }

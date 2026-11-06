@@ -23,6 +23,7 @@ REQUIRED = [
     '404.html',
     'download.php',
     'contact.php',
+    'rtm-lib.php',
     'downloads/.htaccess',
     'downloads/corporate-travel-policy-template.docx',
     'downloads/corporate-travel-policy-template.html',

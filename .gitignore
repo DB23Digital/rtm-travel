@@ -1,2 +1,7 @@
 # Upload packages are backed up outside git
 *.zip
+
+# Secrets
+.env
+.env.*
+!.env.example

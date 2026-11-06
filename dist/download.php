@@ -11,6 +11,8 @@
 
 declare(strict_types=1);
 
+require __DIR__ . '/rtm-lib.php';
+
 const FILES = [
     'docx' => [
         'path' => 'downloads/corporate-travel-policy-template.docx',
@@ -148,14 +150,17 @@ if (!is_array($data)) {
     $data = $_POST;
 }
 
-$name    = strip_tags(trim((string) ($data['name'] ?? '')));
-$company = strip_tags(trim((string) ($data['company'] ?? '')));
+$name    = rtm_clean_line($data['name'] ?? '');      // goes into Reply-To: no CR/LF
+$company = rtm_clean_line($data['company'] ?? '');
 $email   = trim((string) ($data['email'] ?? ''));
 $consent = filter_var($data['consent'] ?? false, FILTER_VALIDATE_BOOLEAN);
 $honey   = trim((string) ($data['website'] ?? ''));   // hidden field, must stay empty
 
 if ($honey !== '') {
     json_out(200, ['status' => 'success', 'message' => 'Thank you.', 'files' => []]);
+}
+if (!rtm_turnstile_verify($data['cf-turnstile-response'] ?? null, 'template_download')) {
+    json_out(403, ['status' => 'error', 'message' => "We couldn't verify you're not a bot. Please try again, or email anthea@rtmtravel.co.za."]);
 }
 if ($name === '' || $company === '') {
     json_out(400, ['status' => 'error', 'message' => 'Please give us your name and company.']);

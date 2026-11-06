@@ -50,7 +50,7 @@
           "@id": "https://rtmtravel.co.za/#founder",
           "name": "Anthea Ronne",
           "image": "https://rtmtravel.co.za/assets/anthea-ronne.webp",
-          "jobTitle": "Owner & CEO",
+          "jobTitle": "Founder and CEO",
           "worksFor": { "@id": "https://rtmtravel.co.za/#business" },
           "sameAs": "https://www.linkedin.com/in/anthea-ronne-37aa1811/"
         },
@@ -83,6 +83,8 @@
       }
     ]
     </script>
+    <!-- Cloudflare Turnstile: rendered explicitly by src/main.js -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 
 <body class="bg-rtm-dark text-white font-sans selection:bg-rtm-accent selection:text-rtm-dark">
@@ -135,7 +137,7 @@
                 Download the Template
             </a>
             <div class="flex items-center gap-4 text-sm text-gray-400">
-                <span class="text-white font-medium">Anthea Ronne, Owner &amp; CEO</span>
+                <span class="text-white font-medium">Anthea Ronne, Founder and CEO</span>
                 <span>·</span>
                 <time datetime="2026-05-27">May 27, 2026</time>
                 <span>·</span>
@@ -240,6 +242,7 @@
                                 <span>I consent to RTM Travel storing my name, work email and company, and contacting me about corporate travel management. I may withdraw consent at any time. See the <a href="privacy-policy" class="text-rtm-accent hover:underline">privacy policy</a>.</span>
                             </label>
                         </div>
+                        <div class="md:col-span-3 turnstile-slot" data-action="template_download"></div>
                         <div class="md:col-span-3 flex flex-wrap items-center gap-4">
                             <button type="submit" class="btn-primary inline-flex items-center gap-2 px-6 py-3">
                                 <span>Send me the template</span>
@@ -373,6 +376,7 @@
                                 <span>I consent to RTM Travel storing my name, work email and company, and contacting me about corporate travel management. I may withdraw consent at any time. See the <a href="privacy-policy" class="text-rtm-accent hover:underline">privacy policy</a>.</span>
                             </label>
                         </div>
+                        <div class="md:col-span-3 turnstile-slot" data-action="template_download"></div>
                         <div class="md:col-span-3 flex flex-wrap items-center gap-4">
                             <button type="submit" class="btn-primary inline-flex items-center gap-2 px-6 py-3">
                                 <span>Send me the template</span>
@@ -493,6 +497,7 @@
             </div>
             <div class="text-center text-gray-600 text-sm border-t border-white/5 pt-8">
                 &copy; 2026 RTM Travel. All rights reserved.
+                <span class="block mt-2 text-xs">Website by <a href="https://db23.co.za" rel="noopener" class="hover:text-white transition-colors">DB23</a></span>
             </div>
         </div>
     </footer>
